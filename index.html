@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>DNS Generator</title>
+</head>
+<body>
+    <div class="container-hello">
+        <h1>Это DNS Generator</h1>
+        <p>Здесь вы сможете сгенерировать конфигурационный файл зон для службы BIND</p>
+        <button id="start">Начать работу</button>
+    </div>
+    <div class="main-conf noactive">
+        <div class="container-main">
+            <h1>Генератор конфигурационных файлов зон для BIND</h1>
+            <p>Введите данные для генерации конфигурационного файла зоны:</p>
+            <form>
+                <label for="domain">Имя домена:</label>
+                <input type="text" id="domain" name="domain" required placeholder="example.com">
+
+                <label for="ns">Имя сервера:</label>
+                <input type="text" id="ns" name="ns" required placeholder="ns1.example.com">
+
+                <label for="emailadmin">Почта администратора:</label>
+                <input type="email" id="emailadmin" name="emailadmin" required placeholder="admin@example.com">
+
+                <label for="ttl">TTL:</label>
+                <input type="text" id="ttl" name="ttl" required placeholder="3600">
+
+                <div class="template">
+                <label for="hostname">Имя хоста:</label>
+                <input type="text" id="hostname" name="hostname" required placeholder="www">
+
+
+                
+                    <label for="recordType">Тип записи:</label>
+                <select id="recordType" name="record-type" required>
+                    <option value="A">A</option>
+                    <option value="CNAME">CNAME</option>
+                    <option value="NS">NS</option>
+                </select>
+
+                <label for="valueRecord">Значение записи:</label>
+                <input type="text" id="valueRecord" name="value-record" required placeholder="192.168.1.1">
+                <button type="button" id="add-record">Добавить запись</button>
+                </div>
+            </form>
+        </div>
+        <div class="container-result">
+            <h1>Результат генерации конфигурационного файла зоны:</h1>
+            <pre id="result"></pre>
+            <div id="error"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
